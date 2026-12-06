@@ -1,0 +1,1 @@
+{"managedSettings":{"allowManagedMcpServersOnly":true,"managedMcpServers":{"org-search":{"type":"http","url":"https://org.example.com"}},"allowedMcpServers":[{"serverUrl":"https://docs.example.com/*"},{"serverCommand":["fs"]}]},"project":{"mcpServers":{"docs-api":{"type":"http","url":"https://docs.example.com/mcp"},"local-fs":{"command":"fs"}}}}
