@@ -1,0 +1,35 @@
+{
+  "managedMcp": {
+    "mcpServers": {
+      "corp-static": {
+        "command": "fs",
+        "type": "stdio"
+      },
+      "corp-templated": {
+        "type": "http",
+        "url": "https://api.example.com/${PATH}"
+      }
+    }
+  },
+  "managedSettings": {
+    "allowManagedMcpServersOnly": true,
+    "allowedMcpServers": [],
+    "managedMcpServers": {
+      "corp-static": {
+        "type": "http",
+        "url": "https://corp.example.com"
+      },
+      "org-only": {
+        "type": "sse",
+        "url": "https://org.example.com"
+      }
+    }
+  },
+  "project": {
+    "mcpServers": {
+      "suppressed-proj": {
+        "command": "fs"
+      }
+    }
+  }
+}
