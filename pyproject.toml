@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-mcp-policy-check"
+version = "0.1.0"
+description = "Offline linter for Claude Code MCP config scopes, environment expansion, and managed MCP policy."
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = []
+keywords = ["claude-code", "mcp", "policy", "linter", "cli", "offline"]
+
+[project.scripts]
+claude-mcp-policy-check = "claude_mcp_policy_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/claude-mcp-policy-check"
+Repository = "https://github.com/bde-labs/claude-mcp-policy-check"
+Issues = "https://github.com/bde-labs/claude-mcp-policy-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["claude_mcp_policy_check*"]
