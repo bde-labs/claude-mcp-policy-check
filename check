@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t .
+check_exit() {
+  expected=$1
+  shift
+  actual=0
+  python3 -B -m claude_mcp_policy_check "$@" >/dev/null 2>&1 || actual=$?
+  if [ "$actual" -ne "$expected" ]; then
+    printf 'Expected exit %s, got %s\n' "$expected" "$actual" >&2
+    exit 1
+  fi
+}
+check_exit 0 samples/clean-bundle.json
+check_exit 1 samples/env-and-cred-traps.json
+check_exit 0 samples/exclusive-control.json
+check_exit 1 samples/policy-traps.json
+check_exit 1 samples/syntax-and-managed-errors.json
+check_exit 0 --project samples/project-only.mcp.json
+check_exit 2 samples/invalid.json
+check_exit 2 --bogus
+check_exit 2 samples/missing.json
+check_exit 2
